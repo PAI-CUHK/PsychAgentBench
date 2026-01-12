@@ -3,6 +3,9 @@ name: Extract Wenjia Project
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -12,17 +15,23 @@ jobs:
       uses: actions/checkout@v4
       with:
         lfs: true
+        token: ${{ secrets.GITHUB_TOKEN }}
+        
+    - name: Download LFS files
+      run: |
+        git lfs pull
         
     - name: Extract tar.gz file
       run: |
         cd wenjia_projects
         echo "🚀 Starting extraction..."
+        ls -la
+        echo "File size:"
+        du -h wenjia_project_20260111_134228.tar.gz
         tar -xzf wenjia_project_20260111_134228.tar.gz
         echo "✅ Extraction completed!"
-        
-        # 显示解压后的内容概览
         echo "📁 Extracted contents:"
-        find . -maxdepth 2 -type f | head -20
+        ls -la
         
     - name: Commit extracted files
       run: |
