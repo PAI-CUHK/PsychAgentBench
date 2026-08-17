@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.5",
+  "source": {
+    "filename": "Complex_query_with_variant.xlsx",
+    "sha256": "2978c2afecdb5966d63b4aa9bc243960c9e9e390c4c590bf2b5e6ce9c6ea95ea",
+    "matched_english_criteria_translations": {
+      "filename": "matched_english_criteria_translations.jsonl",
+      "sha256": "20f214252ae840eb2630e662fc16d82b1751d39b66c79217077d2433b281cb65"
+    },
+    "coverage_english_criteria_translations": {
+      "filename": "coverage_english_criteria_translations.jsonl",
+      "sha256": "6cf8e7f3997f6e2d4ff5b9434947b7255c31ace76dac6a6cf96fbe4dbfd948e5"
+    },
+    "sheets": {
+      "Chinese": 60,
+      "English": 60,
+      "compare": 60
+    }
+  },
+  "selection_rules": {
+    "matched_pairs": "compare.match == 1, excluding source No. 3; pair_id is the sequential 1-47 display ID used in Supplementary Figure S15",
+    "coverage_originals": "Chinese match == 0 excluding CN=13, followed by English match == 0 plus EN=3; query_id is the sequential 1-24 display ID; match_reasoning is omitted; question is named chinese or english according to language and uses attachment_index; all English rubric criteria use reviewed English translations",
+    "variants": "32 robustness variants plus 3 stability variants per selected language-question",
+    "variant_identifier": "variant_sequence is globally unique within each language-question (1-35); variant_index and variant_label are omitted",
+    "matched_variant_attachment_index": "attachment_index is copied from the corresponding Chinese or English matched-pair record identified by pair_id and original_prompt",
+    "matched_pairs_metadata": "match_reasoning is omitted; Chinese and English records use attachment_index; English records are looked up by source No and use reviewed English translations for all rubric criteria",
+    "excluded_public_fields": [
+      "Keypoints list",
+      "human_url",
+      "难点"
+    ]
+  },
+  "outputs": {
+    "matched_pairs_47.jsonl": {
+      "records": 47,
+      "sha256": "ec7195eae67e08ccfa6d466384cb325407c67c33111f1994d7c072f7dfb3e8c8"
+    },
+    "coverage_originals_24.jsonl": {
+      "records": 24,
+      "sha256": "5250178994871d6bb0fa432a8c53f8247b746f235ac1f72e092d72ed461d5173"
+    },
+    "matched_variants_3290.jsonl": {
+      "records": 3290,
+      "sha256": "fa8319a711aa40d05869002fc1f18e4697fbe01ccdeb85247856a7d1a70f00c8"
+    },
+    "coverage_variants_840.jsonl": {
+      "records": 840,
+      "sha256": "210833d8e1d526bf15c68c763bcf97279aa580850938c725b68786d8b4843d66"
+    }
+  }
+}

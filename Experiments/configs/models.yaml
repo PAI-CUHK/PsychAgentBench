@@ -1,0 +1,63 @@
+schema_version: 1
+
+# No credential is stored in this file. API clients resolve credentials from
+# the environment variables named below.
+models:
+  deepseek_v3_2:
+    display_name: DeepSeek V3.2
+    backend: openai_compatible
+    model_id: deepseek-v3.2
+    api_key_env: PSYCHIBENCH_API_KEY
+    base_url_env: PSYCHIBENCH_API_BASE_URL
+    snapshot_status: not_recorded
+    reasoning_setting: not_supplied
+
+  gpt_5_mini:
+    display_name: GPT-5 mini
+    backend: openai_compatible
+    model_id: gpt-5-mini
+    api_key_env: PSYCHIBENCH_API_KEY
+    base_url_env: PSYCHIBENCH_API_BASE_URL
+    snapshot_status: model_alias_as_served_at_experiment_time
+    reasoning_setting: not_supplied
+
+  gpt_5_1:
+    display_name: GPT-5.1
+    backend: openai_compatible
+    model_id: gpt-5.1
+    api_key_env: PSYCHIBENCH_API_KEY
+    base_url_env: PSYCHIBENCH_API_BASE_URL
+    snapshot_status: model_alias_as_served_at_experiment_time
+    reasoning_setting: not_supplied
+
+  gemini_3_pro_preview:
+    display_name: Gemini 3 Pro Preview
+    backend: openai_compatible
+    model_id: gemini-3-pro-preview
+    api_key_env: PSYCHIBENCH_API_KEY
+    base_url_env: PSYCHIBENCH_API_BASE_URL
+    snapshot_status: preview_alias_as_served_at_experiment_time
+    reasoning_setting: not_supplied
+
+  qwen3_4b_instruct_2507:
+    display_name: Qwen3-4B-Instruct-2507
+    backend: huggingface
+    model_id: Qwen/Qwen3-4B-Instruct-2507
+    revision: cdbee75
+    model_path_env: QWEN_MODEL_PATH
+    trust_remote_code: true
+    input_max_tokens: 8192
+    device_map: auto
+    dtype_cuda: float16
+    dtype_cpu: float32
+    prompt_format: role_prefix
+    reasoning_setting: not_supplied
+    checkpoint_top_p: 0.8
+    checkpoint_top_k: 20
+
+runtime:
+  api:
+    request_timeout_seconds: 120
+  qwen:
+    do_sample: true
+    seed: null

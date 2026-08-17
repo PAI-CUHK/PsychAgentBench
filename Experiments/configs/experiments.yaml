@@ -1,0 +1,94 @@
+schema_version: 1
+
+# The matrix contains five models x three agent structures x two conditions:
+# 30 experimental cells. One cell is selected for each command-line run.
+matrix:
+  models:
+    - deepseek_v3_2
+    - gpt_5_mini
+    - gpt_5_1
+    - gemini_3_pro_preview
+    - qwen3_4b_instruct_2507
+  agent_structures: [single, two, three]
+  url_budget_conditions: [with, without]
+
+agent_stage_allocation:
+  single:
+    agent_1: [planning, iterative_search, summarization]
+  two:
+    agent_1: [planning, iterative_search]
+    agent_2: [summarization]
+  three:
+    agent_1: [planning]
+    agent_2: [iterative_search]
+    agent_3: [summarization]
+
+# Stage-specific settings reported in Supplementary Table S1. API backends use
+# max_tokens and Qwen uses max_new_tokens.
+generation:
+  shared:
+    keyword_generation: {temperature: 0.1, max_output_tokens: 100}
+    evidence_sufficiency: {temperature: 0.1, max_output_tokens: 10}
+  profiles:
+    en:
+      single:
+        planning: {temperature: 0.1, max_output_tokens: 6000}
+        search_continuation: {temperature: 0.1, max_output_tokens: 8000}
+        summarization: {temperature: 0.3, max_output_tokens: 2000}
+      two:
+        planning: {temperature: 0.1, max_output_tokens: 6000}
+        search_continuation: {temperature: 0.1, max_output_tokens: 8000}
+        summarization: {temperature: 0.3, max_output_tokens: 2000}
+      three:
+        planning: {temperature: 0.1, max_output_tokens: 6000}
+        search_continuation: {temperature: 0.1, max_output_tokens: 8000}
+        summarization: {temperature: 0.3, max_output_tokens: 2000}
+    zh:
+      single:
+        planning: {temperature: 0.1, max_output_tokens: 4000}
+        search_continuation: {temperature: 0.1, max_output_tokens: 7000}
+        summarization: {temperature: 0.3, max_output_tokens: 2000}
+      two:
+        planning: {temperature: 0.1, max_output_tokens: 4000}
+        search_continuation: {temperature: 0.1, max_output_tokens: 7000}
+        summarization: {temperature: 0.3, max_output_tokens: 2000}
+      three:
+        planning: {temperature: 0.1, max_output_tokens: 6000}
+        search_continuation: {temperature: 0.1, max_output_tokens: 8000}
+        summarization: {temperature: 0.3, max_output_tokens: 2000}
+  recovery_profiles:
+    qwen_single_with:
+      planning: {temperature: 0.1, max_output_tokens: 8000}
+      search_continuation: {temperature: 0.1, max_output_tokens: 5000}
+      summarization: {temperature: 0.3, max_output_tokens: 6000}
+
+application_retry:
+  max_attempts: 4
+  retry_backoff_seconds: 2.0
+
+conditions:
+  with:
+    expose_running_budget: true
+    use_search_continuation: true
+    use_keyword_generation: true
+    use_evidence_sufficiency: true
+  without:
+    expose_running_budget: false
+    use_search_continuation: true
+    use_keyword_generation: false
+    use_evidence_sufficiency: false
+
+retrieval:
+  url_budget_by_complexity:
+    simple: 100
+    medium: 150
+    complex: 200
+  default_per_call_limit: 10
+  sufficiency_minimum_characters: 500
+  sufficiency_excerpt_characters: 8000
+  trip_timeout_seconds: 120
+
+# Input and output are deliberately supplied at run time.
+paths:
+  input: null
+  output: null

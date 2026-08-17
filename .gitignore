@@ -1,0 +1,34 @@
+# macOS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Runtime products
+.ipynb_checkpoints/
+*.log
+checkpoints/
+Experiments/artifacts/**
+!Experiments/artifacts/**/
+!Experiments/artifacts/**/.gitkeep
+Eval/artifacts/**
+!Eval/artifacts/**/
+!Eval/artifacts/**/.gitkeep
+
+# Temporary and backup files
+*.tmp
+*.bak
+*~

@@ -1,0 +1,6 @@
+PyYAML==6.0.2
+python-dotenv==1.1.1
+openai==1.61.0
+pandas==2.2.3
+numpy==2.2.2
+pytest==8.3.4

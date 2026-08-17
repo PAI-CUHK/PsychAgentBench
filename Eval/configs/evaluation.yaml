@@ -1,0 +1,29 @@
+schema_version: 1
+
+api:
+  api_key_env: PSYCHIBENCH_API_KEY
+  base_url_env: PSYCHIBENCH_API_BASE_URL
+  request_timeout_seconds: 120
+  retry_backoff_seconds: 2.0
+
+rubric_judge:
+  model: claude-haiku-4-5-20251001
+  temperature: 0.0
+  max_output_tokens: 1500
+  # The manuscript evaluates each response in one judge call. API failures
+  # and malformed judge output are recorded as zero for all applicable
+  # criteria; they are not re-judged.
+  max_attempts: 1
+
+persist_judge:
+  model: claude-3-5-sonnet-20241022
+  temperature: 0.0
+  max_output_tokens: 300
+  max_attempts: 3
+  delay_between_calls_seconds: 1.5
+
+widesearch_judge:
+  model: gpt-4.1
+  temperature: 0.0
+  max_output_tokens: 10
+  max_attempts: 3
