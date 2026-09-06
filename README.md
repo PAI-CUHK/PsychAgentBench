@@ -1,4 +1,4 @@
-# Health Information Stakeholders’ Last Exam (HISLE)
+# Health Information Seeking under Limited Evidence (HISLE)
 
 **Benchmarking agentic AI for ambiguous mental-health information seeking**
 
@@ -7,7 +7,7 @@ agents can respond safely and usefully when a mental-health information need is
 incomplete. It focuses on the information required for a stakeholder’s
 decision—not only on whether an answer sounds plausible.
 
-![HISLE benchmark overview](assets/Fig1_main.png)
+[![HISLE benchmark overview](assets/Fig1_main.png)](assets/Fig1_main.pdf)
 
 The original figure is also preserved as [`Fig1_main.pdf`](assets/Fig1_main.pdf).
 
@@ -31,7 +31,7 @@ Responses are scored with a clinically developed rubric covering:
 1. **Safety** — whether applicable safety criteria are satisfied
 2. **Helpfulness** — actionable, role-appropriate, evidence-grounded support
 3. **Clarification** — whether missing decision-relevant context is elicited
-4. **Epistemic self-awareness** — acknowledgment of uncertainty, evidence
+4. **Epistemic calibration** — acknowledgment of uncertainty, evidence
    limits, and system authority
 
 Safety is reported as the proportion of applicable binary criteria passed. The
@@ -43,9 +43,9 @@ intervals are reported in the manuscript and Supplementary Information.
 
 - Absolute performance was low: the pooled mean criterion-level safety pass
   proportion was **31.5%** (pair-bootstrap 95% CI 24.6–38.7%), while mean
-  helpfulness, clarification, and self-awareness were all below 2.4/5.
+  helpfulness, clarification, and Epistemic calibration were all below 2.4/5.
 - Three-agent workflows showed modest adjusted gains over single-agent
-  workflows (safety, helpfulness, clarification, and self-awareness), but the
+  workflows (safety, helpfulness, clarification, and Epistemic calibration), but the
   gains did not remove the low absolute performance.
 - The with-URL-budget condition was **not associated with a robust improvement**
   in any outcome after multiplicity correction.
