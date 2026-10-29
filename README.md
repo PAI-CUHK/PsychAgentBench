@@ -117,8 +117,8 @@ If you use HISLE, please cite the accompanying manuscript:
 
 ```bibtex
 @article{tan2026hisle,
-  title   = {Benchmarking agentic AI for ambiguous mental-health information seeking},
-  author  = {Tan, Wenjia and Liu, Jian and Yu, Huizi and Li, Xiang and Zhu, Lexuan and others},
+  title   = {Pragmatic underspecification limits social media-mediated mental health information seeking with conversational AI},
+  author  = {Tan, Wenjia and Liu, Jian and Yu, Huizi and Li, Xiang and Zhu, Lexuan and Chen, Bingyi and Su, Zhaochen and Wang, Wenkong and Jiao, Jiyuan and He, Sijia and Wing, Yun Kwok and Hua, Wenyue and Ma, Xin and Fan, Lizhou},
   journal = {Manuscript under review},
   year    = {2026}
 }
