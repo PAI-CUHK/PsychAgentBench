@@ -59,7 +59,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not records:
             continue
         experiment = records[0].get("experiment", {})
-        group = f"{experiment.get('agent_structure')}_{experiment.get('url_budget_condition')}"
+        group = f"{experiment.get('agentic_workflow')}_{experiment.get('url_budget_condition')}"
         output = args.output_dir / f"eval_{group}.jsonl"
         failures = args.output_dir / f"eval_{group}.failures.jsonl"
         done = completed_ids(output, "example_id")

@@ -28,7 +28,7 @@ def test_canonical_outputs_are_routed_by_language_and_experiment():
         PRESETS["query_variants"],
         language="cn",
         model="gpt_5_mini",
-        agent_structure="three",
+        agentic_workflow="three",
         url_budget="without",
     )
     assert output == (

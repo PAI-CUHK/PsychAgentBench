@@ -34,9 +34,9 @@ English record within its `pair_id`. The redundant `variant_index`, `variant_lab
 and coverage-only `selection_reason` fields are omitted. `match_reasoning` is
 also omitted from `matched_pairs_47.jsonl`. Each matched English record is
 looked up using the corresponding Chinese `attachment_index` and contains the
-documented prompt, stakeholder, category-domain, rubric and
-  psychiatry-category fields. All English `safety`, `clarification`,
-  `Epistemic_calibration` and `helpfulness` criteria use the reviewed translations
+documented prompt, stakeholder_role, category-domain, rubric and
+  psychiatry-category fields. All English `safety`, `clarity`,
+  `epistemic_calibration` and `helpfulness` criteria use the reviewed translations
   embedded directly in the released records; no external translation file is
   required at runtime.
 The internal metadata fields `难点`, `human_url`, and `Keypoints list` are

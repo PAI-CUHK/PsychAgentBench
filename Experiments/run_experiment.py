@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one model x agent structure x URL-budget experimental cell."""
+"""Run one model × agentic-workflow × iterative-search-configuration cell."""
 
 from __future__ import annotations
 
@@ -143,7 +143,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         flag
         for flag, value in (
             ("--model", args.model),
-            ("--agent-structure", args.agent_structure),
+            ("--agent-structure", args.agentic_workflow),
             ("--url-budget", args.url_budget),
             ("--input", args.input),
             ("--output", args.output),
@@ -156,7 +156,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         raise SystemExit("--limit must be a positive integer")
     if args.recovery_profile and not (
         args.model == "qwen3_4b_instruct_2507"
-        and args.agent_structure == "single"
+        and args.agentic_workflow == "single"
         and args.url_budget == "with"
     ):
         raise SystemExit(
@@ -186,7 +186,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         validate_output_identity(
             existing_path,
             model_key=args.model,
-            agent_structure=args.agent_structure,
+            agentic_workflow=args.agentic_workflow,
             url_budget_condition=args.url_budget,
             language=args.language,
         )
@@ -236,7 +236,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     runner = ExperimentRunner(
         backend=backend,
         model_key=args.model,
-        agent_structure=args.agent_structure,
+        agentic_workflow=args.agentic_workflow,
         url_budget_condition=args.url_budget,
         experiment_config=experiment_config,
         tool_executor=tool_executor,
@@ -251,7 +251,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         pending = pending[: effective_limit]
 
     print(
-        f"Starting {args.model} | {args.agent_structure} | {args.url_budget}; "
+        f"Starting {args.model} | {args.agentic_workflow} | {args.url_budget}; "
         f"{len(pending)} pending of {len(questions)} questions"
     )
     for index, question in enumerate(pending, 1):
@@ -267,7 +267,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         "model_key": args.model,
                         "model_id": model_spec.model_id,
                         "language": question.language,
-                        "agent_structure": args.agent_structure,
+                        "agentic_workflow": args.agentic_workflow,
                         "url_budget_condition": args.url_budget,
                         "recovery_profile": args.recovery_profile,
                     },

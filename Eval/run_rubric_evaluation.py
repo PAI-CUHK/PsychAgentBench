@@ -120,11 +120,11 @@ def _evaluation_record(
         "attachment_index",
         "variant_sequence",
         "variant_group",
-        "stakeholder",
-        "category domain",
-        "category_domain",
-        "Pyschiatry Category Name",
-        "Pyschiatry_Category_Name",
+        "stakeholder_role",
+        "task_domain",
+        "task_domain",
+        "psychiatric_category",
+        "psychiatric_category",
     )
     # Variant rows carry their own prompt identity but inherit the question-level
     # metadata and rubric from the corresponding matched original.
@@ -142,7 +142,7 @@ def _evaluation_record(
         "question_id": question_id,
         "model_key": str(experiment.get("model_key", "")),
         "language": language,
-        "agent_structure": str(experiment.get("agent_structure", "")),
+        "agentic_workflow": str(experiment.get("agentic_workflow", "")),
         "url_budget_condition": str(experiment.get("url_budget_condition", "")),
         "metadata": metadata,
         "rubric_counts": dimensions,

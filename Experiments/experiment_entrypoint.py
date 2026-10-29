@@ -72,7 +72,7 @@ PRESETS = {
         allow_qwen_recovery=True,
     ),
     "query_variants": ExperimentPreset(
-        title="Personality-conditioned and paraphrase query-variant experiment",
+        title="Presentation-profile and paraphrase query-variant experiment",
         artifact_directory="04_query_variants",
         input_path=DATASETS / "matched_variants_3290.jsonl",
         input_format="matched-variants",
@@ -131,11 +131,11 @@ def _canonical_output(
     *,
     language: str,
     model: str,
-    agent_structure: str,
+    agentic_workflow: str,
     url_budget: str,
 ) -> Path:
     language_directory = "CN" if language == "cn" else "EN"
-    filename = f"{model}__{agent_structure}__{url_budget}.jsonl"
+    filename = f"{model}__{agentic_workflow}__{url_budget}.jsonl"
     return (
         ARTIFACTS
         / language_directory
@@ -154,13 +154,13 @@ def run_preset(name: str, argv: Sequence[str] | None = None) -> int:
         preset,
         language=args.language,
         model=args.model,
-        agent_structure=args.agent_structure,
+        agentic_workflow=args.agentic_workflow,
         url_budget=args.url_budget,
     )
     plan = {
         "experiment": name,
         "model": args.model,
-        "agent_structure": args.agent_structure,
+        "agentic_workflow": args.agentic_workflow,
         "url_budget": args.url_budget,
         "language": args.language,
         "input": _release_path(args.input),
@@ -187,7 +187,7 @@ def run_preset(name: str, argv: Sequence[str] | None = None) -> int:
         "--model",
         args.model,
         "--agent-structure",
-        args.agent_structure,
+        args.agentic_workflow,
         "--url-budget",
         args.url_budget,
         "--input",

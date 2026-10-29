@@ -36,7 +36,7 @@ class OODPreset:
 @dataclass(frozen=True)
 class OODRun:
     experiment: str
-    agent_structure: str
+    agentic_workflow: str
     url_budget: str
     language: str
     input_path: Path
@@ -74,12 +74,12 @@ def _canonical_output(
     preset: OODPreset,
     *,
     language: str,
-    agent_structure: str,
+    agentic_workflow: str,
     url_budget: str,
     output_root: Path = ARTIFACTS,
 ) -> Path:
     language_directory = "CN" if language == "cn" else "EN"
-    filename = f"gpt_5_mini__{agent_structure}__{url_budget}.jsonl"
+    filename = f"gpt_5_mini__{agentic_workflow}__{url_budget}.jsonl"
     return output_root / language_directory / preset.artifact_directory / filename
 
 
@@ -125,7 +125,7 @@ def resolve_runs(name: str, argv: Sequence[str] | None = None) -> tuple[argparse
         raise ValueError(f"Unknown OOD preset: {name}") from error
     args = _parser(preset).parse_args(argv)
 
-    selected = (args.agent_structure, args.url_budget)
+    selected = (args.agentic_workflow, args.url_budget)
     if args.all_conditions:
         if any(selected):
             raise SystemExit(
@@ -145,20 +145,20 @@ def resolve_runs(name: str, argv: Sequence[str] | None = None) -> tuple[argparse
     runs = [
         OODRun(
             experiment=name,
-            agent_structure=agent_structure,
+            agentic_workflow=agentic_workflow,
             url_budget=url_budget,
             language=language,
             input_path=args.input,
             output_path=_canonical_output(
                 preset,
                 language=language,
-                agent_structure=agent_structure,
+                agentic_workflow=agentic_workflow,
                 url_budget=url_budget,
                 output_root=args.output_root,
             ),
             prompt_profile=preset.prompt_profile,
         )
-        for agent_structure, url_budget in conditions
+        for agentic_workflow, url_budget in conditions
         for language in languages
     ]
     return args, runs
@@ -168,7 +168,7 @@ def _plan_record(run: OODRun) -> dict[str, str]:
     return {
         "experiment": run.experiment,
         "model": "gpt_5_mini",
-        "agent_structure": run.agent_structure,
+        "agentic_workflow": run.agentic_workflow,
         "url_budget": run.url_budget,
         "language": run.language,
         "input": _release_path(run.input_path),
@@ -182,7 +182,7 @@ def run_preset(name: str, argv: Sequence[str] | None = None) -> int:
     plan = {
         "ood_experiment": name,
         "workflow_conditions": len(
-            {(run.agent_structure, run.url_budget) for run in runs}
+            {(run.agentic_workflow, run.url_budget) for run in runs}
         ),
         "execution_cells": len(runs),
         "runs": [_plan_record(run) for run in runs],
@@ -198,7 +198,7 @@ def run_preset(name: str, argv: Sequence[str] | None = None) -> int:
             "--model",
             "gpt_5_mini",
             "--agent-structure",
-            run.agent_structure,
+            run.agentic_workflow,
             "--url-budget",
             run.url_budget,
             "--input",

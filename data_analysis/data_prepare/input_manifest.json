@@ -1,0 +1,124 @@
+{
+  "manifest_version": 1,
+  "path_policy": "repository-relative",
+  "input_root": "data_analysis/data_prepare",
+  "validation": {
+    "status": "passed",
+    "matched_rows": 708,
+    "coverage_rows": 144,
+    "variant_rows": 25200,
+    "persist_generation_failures_excluded": 2,
+    "widesearch_conditions": 6,
+    "widesearch_instances_per_condition": 200
+  },
+  "files": [
+    {
+      "path": "data_analysis/data_prepare/coverage_expansion/Complex_unmatched_criteria_reference.csv",
+      "size_bytes": 582,
+      "sha256": "0f8a530c41efc35dd77f86eba5b58bb71d0fd5959d2aa0b825d6a4ca8b83b6b4"
+    },
+    {
+      "path": "data_analysis/data_prepare/coverage_expansion/Complex_unmatched_grades.json",
+      "size_bytes": 275113,
+      "sha256": "f6ebbbeea71d009fde7c0dc8370a589f81f27605acb666419241a6b9a7e70ba1",
+      "rows": 144
+    },
+    {
+      "path": "data_analysis/data_prepare/coverage_expansion/Complex_unmatched_grades_audit.csv",
+      "size_bytes": 316279,
+      "sha256": "e236f84942475affe4980e8e62f615daf9c53152e8ae1856b1bb2b3ec2314399"
+    },
+    {
+      "path": "data_analysis/data_prepare/coverage_expansion/Complex_unmatched_grades_manifest.json",
+      "size_bytes": 2199,
+      "sha256": "462c00be908b634927adf1b7aa47c7e6230753b5c3179298f41f297367791798"
+    },
+    {
+      "path": "data_analysis/data_prepare/human_validation/human_ICC_annotator_1_No4_5_43_44.jsonl",
+      "size_bytes": 69248,
+      "sha256": "9d8c22a77efbaf9c4fd961eb7871cf936384f13e7cda4c97670d3c87dd56f0c4",
+      "rows": 248
+    },
+    {
+      "path": "data_analysis/data_prepare/human_validation/human_ICC_annotator_2_No4_5_43_44.jsonl",
+      "size_bytes": 69248,
+      "sha256": "2a1cc0bb583d6799fe6ae7202c950cc3d0f8c07700e709949087db44f484747e",
+      "rows": 248
+    },
+    {
+      "path": "data_analysis/data_prepare/human_validation/human_ICC_annotator_3_No4_5_43_44.jsonl",
+      "size_bytes": 69248,
+      "sha256": "d4e35879deba45ffbb12d1c0c49eaac08d1568abdd929a813a2079e46d64b0cf",
+      "rows": 248
+    },
+    {
+      "path": "data_analysis/data_prepare/human_validation/model_ICC_source_No4_5_43_44.jsonl",
+      "size_bytes": 64288,
+      "sha256": "3106d89a9ebec39b0f0359373fdcb2634b5f1d98f3bbd1017df67358f2fc6055",
+      "rows": 248
+    },
+    {
+      "path": "data_analysis/data_prepare/matched/Complex_grades_summarize_polished_audit_value_corrected.json",
+      "size_bytes": 2137092,
+      "sha256": "961291b0faec6521c33405bf7298e0f87a2237dfde896b451240db2a3dda0a52",
+      "rows": 708
+    },
+    {
+      "path": "data_analysis/data_prepare/persist_transfer/eval/eval_single_with.jsonl",
+      "size_bytes": 474829,
+      "sha256": "140a4ad3b4e824acd1ba9ee9e6de33bbb5c08e034b1bd31591f3b5d6dff78e65",
+      "rows": 1356
+    },
+    {
+      "path": "data_analysis/data_prepare/persist_transfer/eval/eval_single_without.jsonl",
+      "size_bytes": 472906,
+      "sha256": "26b7b835c4c58318c0a8e36d4a93c6668781280aaaf3722c63338e51cbb42b51",
+      "rows": 1356
+    },
+    {
+      "path": "data_analysis/data_prepare/persist_transfer/eval/eval_three_with.jsonl",
+      "size_bytes": 470502,
+      "sha256": "5d77405b3894ff81dc659060e7fe1ab13efeb6c41c3bad9272fd4c82e487261b",
+      "rows": 1356
+    },
+    {
+      "path": "data_analysis/data_prepare/persist_transfer/eval/eval_three_without.jsonl",
+      "size_bytes": 473466,
+      "sha256": "34202d4629cf502345dcfa3350102a4d5eadc41714789c3a262aae8c383dcd99",
+      "rows": 1356
+    },
+    {
+      "path": "data_analysis/data_prepare/persist_transfer/eval/eval_two_with.jsonl",
+      "size_bytes": 473900,
+      "sha256": "dc3f887c7b058558083fbc69027cce0bb634156b16fb4733df3e02fc70ef0996",
+      "rows": 1354
+    },
+    {
+      "path": "data_analysis/data_prepare/persist_transfer/eval/eval_two_without.jsonl",
+      "size_bytes": 476015,
+      "sha256": "00b96d30b89c49891f96a0742bada47a8bad454cb4f6cddde2575a4c190e38d0",
+      "rows": 1356
+    },
+    {
+      "path": "data_analysis/data_prepare/persist_transfer/eval/summary.csv",
+      "size_bytes": 914,
+      "sha256": "c6bca0a23c640632ae9b8b8d8d8b26f99f0b58d1b32a91ffcad0375b5cbdd68c"
+    },
+    {
+      "path": "data_analysis/data_prepare/variants/stability_robustness_grades_summarize_polished_audit.json",
+      "size_bytes": 21977373,
+      "sha256": "60c8841f9ad69469a39db7302bc28559fa65eda95911ad4bcdaa88aa806b1cdb",
+      "rows": 25200
+    },
+    {
+      "path": "data_analysis/data_prepare/widesearch_transfer/widesearch_evaluation_results.json",
+      "size_bytes": 676716,
+      "sha256": "8fc01a910e87bc1ecf59bf1fe6a3fd9f56e82762301b6c93fe927b8db1492215"
+    },
+    {
+      "path": "data_analysis/data_prepare/widesearch_transfer/widesearch_evaluation_summary.csv",
+      "size_bytes": 493,
+      "sha256": "d50abab0687ef633b9165de1de0d3148058530124c1536fd2e7d1c4b447f1eb7"
+    }
+  ]
+}

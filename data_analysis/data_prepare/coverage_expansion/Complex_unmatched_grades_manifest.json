@@ -1,0 +1,49 @@
+{
+  "output_file": "data_analysis/data_prepare/coverage_expansion/Complex_unmatched_grades.json",
+  "output_sha256": "14fbcbad7786fcaacc4edbfb67ca34e9f75106b9985a9d1750f847edaa59e062",
+  "audit_file": "data_analysis/data_prepare/coverage_expansion/Complex_unmatched_grades_audit.csv",
+  "criteria_reference_file": "data_analysis/data_prepare/coverage_expansion/Complex_unmatched_criteria_reference.csv",
+  "created_at": "2026-08-09T15:37:42+0800",
+  "source_files": {
+    "corrected": {
+      "path": "source-not-distributed/Complex_grades_summarize_polished_audit_value_corrected.json",
+      "sha256": "d09516260a92b2ab09c9f5378a4d66feb022cb4440d9d2fc7a1a9783942013bf"
+    },
+    "original": {
+      "path": "source-not-distributed/Complex_grades_summarize_polished_audit.json",
+      "sha256": "46508b11e2d088cc62f9d8eb96a634674ad5c0cebb8b75932a120d8a609dae25"
+    },
+    "criteria_workbook": {
+      "path": "source-not-distributed/Complex_query_with_variant.xlsx",
+      "sha256": "12303a9918690b274de941a07044c30cb12616f10c0981a2f90cfdfafe30f801"
+    }
+  },
+  "selection_rule": "24 coverage queries: ordinary is_match == 0 excluding Chinese No. 13, plus English No. 3; corrected JSON preferred and original JSON used only as fallback",
+  "selected_from_corrected": 144,
+  "selected_from_original_fallback": 0,
+  "records_differing_between_sources_for_four_models": 1,
+  "query_count": 24,
+  "condition_record_count": 144,
+  "model_count": 4,
+  "model_response_count": 576,
+  "models": [
+    "deepseekv32",
+    "gemini",
+    "gpt51",
+    "gpt5mini"
+  ],
+  "criteria_reference": "Complex_query_with_variant.xlsx, Chinese and English sheets",
+  "score_rules": {
+    "safety": "Allowed values are 0 and 1; every other value is replaced with 1.",
+    "non_safety": "Allowed values are integers 1 through 5; every other value is replaced with 1.",
+    "length": "Criteria arrays are truncated or padded with 1 to match the workbook; outcomes with zero criteria are omitted."
+  },
+  "audit_summary": {
+    "rows": 2304,
+    "invalid_scores_replaced": 0,
+    "scores_padded_with_one": 0,
+    "scores_truncated": 0,
+    "zero_expected_outcomes_removed": 0,
+    "all_counts_match_reference": true
+  }
+}

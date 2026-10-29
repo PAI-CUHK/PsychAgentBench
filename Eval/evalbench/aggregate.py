@@ -33,14 +33,14 @@ def _base_record(row: Mapping[str, Any], family: str) -> dict[str, Any]:
     base: dict[str, Any] = {
         "No": metadata.get("attachment_index"),
         "language": _language(str(row.get("language", ""))),
-        "agent_structure": f"{row['agent_structure']}_agent",
-        "URL_info": f"{row['url_budget_condition']}_URL",
+        "agentic_workflow": f"{row['agentic_workflow']}_agent",
+        "retrieval_condition": f"{row['url_budget_condition']}_URL",
         "is_match": 0 if family == "coverage_expansion" else 1,
-        "stakeholder": metadata.get("stakeholder", ""),
-        "category_domain": metadata.get("category domain", metadata.get("category_domain", "")),
-        "Pyschiatry_Category_Name": metadata.get(
-            "Pyschiatry Category Name",
-            metadata.get("Pyschiatry_Category_Name", ""),
+        "stakeholder_role": metadata.get("stakeholder_role", ""),
+        "task_domain": metadata.get("task_domain", metadata.get("task_domain", "")),
+        "psychiatric_category": metadata.get(
+            "psychiatric_category",
+            metadata.get("psychiatric_category", ""),
         ),
     }
     if metadata.get("pair_id") is not None:
@@ -68,7 +68,7 @@ def _group_key(row: Mapping[str, Any]) -> tuple[Any, ...]:
         row.get("language"),
         variant,
         metadata.get("variant_group") if family == "query_variants" else None,
-        row.get("agent_structure"),
+        row.get("agentic_workflow"),
         row.get("url_budget_condition"),
     )
 

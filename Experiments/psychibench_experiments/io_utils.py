@@ -194,7 +194,7 @@ def validate_paper_input_contract(
         expected = [(index, "robustness" if index <= 32 else "stability") for index in range(1, 36)]
         if any(sorted(values) != expected for values in variants_by_parent.values()):
             raise ValueError(
-                "Each seed query must have 32 personality-conditioned and three paraphrase variants"
+                "Each seed query must have 32 Presentation-profile and three paraphrase variants"
             )
 
 
@@ -371,7 +371,7 @@ def iter_matched_variant_questions(
                 "question_id": question_id,
                 "language": requested,
                 "query_family": (
-                    "personality_conditioned"
+                    "Presentation-profile"
                     if variant_group == "robustness"
                     else "paraphrase"
                 ),
@@ -483,7 +483,7 @@ def validate_output_identity(
     path: str | Path,
     *,
     model_key: str,
-    agent_structure: str,
+    agentic_workflow: str,
     url_budget_condition: str,
     language: str,
 ) -> None:
@@ -501,10 +501,10 @@ def validate_output_identity(
                 continue
             record = json.loads(line)
             experiment = record.get("experiment", {})
-            expected = (model_key, agent_structure, url_budget_condition)
+            expected = (model_key, agentic_workflow, url_budget_condition)
             observed = (
                 experiment.get("model_key"),
-                experiment.get("agent_structure"),
+                experiment.get("agentic_workflow"),
                 experiment.get("url_budget_condition"),
             )
             if observed != expected:

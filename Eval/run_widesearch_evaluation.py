@@ -102,7 +102,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def _condition(records: list[dict[str, Any]]) -> str:
     experiment = records[0].get("experiment", {})
-    return f"{experiment.get('agent_structure')}_{experiment.get('url_budget_condition')}"
+    return f"{experiment.get('agentic_workflow')}_{experiment.get('url_budget_condition')}"
 
 
 def _write_outputs(output_dir: Path) -> dict[str, Any]:

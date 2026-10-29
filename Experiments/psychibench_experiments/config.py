@@ -53,7 +53,7 @@ def generation_settings(
     config: Mapping[str, Any],
     *,
     language: str,
-    agent_structure: str,
+    agentic_workflow: str,
     recovery_profile: str | None = None,
 ) -> dict[str, GenerationSettings]:
     """Resolve the Supplementary Table S1 profile for one question."""
@@ -72,10 +72,10 @@ def generation_settings(
     language_profiles = profiles.get(normalized_language)
     if not isinstance(language_profiles, Mapping):
         raise ValueError(f"Missing generation profiles for {normalized_language}")
-    selected = language_profiles.get(agent_structure)
+    selected = language_profiles.get(agentic_workflow)
     if not isinstance(selected, Mapping):
         raise ValueError(
-            f"Missing generation profile for {normalized_language}/{agent_structure}"
+            f"Missing generation profile for {normalized_language}/{agentic_workflow}"
         )
 
     merged: dict[str, Any] = {**shared, **selected}
@@ -102,10 +102,10 @@ def generation_settings(
 def experiment_matrix(config: Mapping[str, Any]) -> list[dict[str, str]]:
     matrix = config.get("matrix", {})
     models = [str(value) for value in matrix.get("models", [])]
-    structures = [str(value) for value in matrix.get("agent_structures", [])]
+    structures = [str(value) for value in matrix.get("agentic_workflows", [])]
     conditions = [str(value) for value in matrix.get("url_budget_conditions", [])]
     return [
-        {"model": model, "agent_structure": structure, "url_budget": condition}
+        {"model": model, "agentic_workflow": structure, "url_budget": condition}
         for model, structure, condition in itertools.product(models, structures, conditions)
     ]
 
@@ -127,7 +127,7 @@ def validate_configs(
                 generation_settings(
                     experiment_config,
                     language=language,
-                    agent_structure=structure,
+                    agentic_workflow=structure,
                 )
             )
             if missing_stages:
@@ -137,8 +137,8 @@ def validate_configs(
                 )
 
     matrix = experiment_config.get("matrix", {})
-    if set(matrix.get("agent_structures", [])) != {"single", "two", "three"}:
-        raise ValueError("Agent structures must be single, two and three")
+    if set(matrix.get("agentic_workflows", [])) != {"single", "two", "three"}:
+        raise ValueError("Agentic workflows must be single, two and three")
     if set(matrix.get("url_budget_conditions", [])) != {"with", "without"}:
         raise ValueError("URL-budget conditions must be with and without")
 

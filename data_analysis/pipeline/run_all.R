@@ -1,0 +1,22 @@
+args <- commandArgs(trailingOnly = TRUE)
+project <- if (length(args)) args[[1]] else getwd()
+project <- normalizePath(project, winslash = "/", mustWork = TRUE)
+setwd(project)
+status_inputs <- system2(
+  "python3", file.path("data_analysis", "validate_release_inputs.py")
+)
+if (status_inputs != 0) stop("Frozen release-input validation failed.")
+status_main <- system2("Rscript", file.path("data_analysis", "pipeline", "01_main.R"))
+if (status_main != 0) stop("Primary model (M1) failed.")
+status_context <- system2("Rscript", file.path("data_analysis", "pipeline", "04_context_mixed_effects.R"))
+if (status_context != 0) stop("Joint secondary model (M2) failed.")
+status_supp <- system2("Rscript", file.path("data_analysis", "pipeline", "02_supplementary.R"))
+if (status_supp != 0) stop("Exploratory ICD/Qwen/unmatched supplementary analysis failed.")
+status_human <- system2("Rscript", file.path("data_analysis", "pipeline", "05_human_validation.R"))
+if (status_human != 0) stop("Human-validation ICC analysis failed.")
+status_model_context <- system2(
+  "Rscript",
+  file.path("data_analysis", "pipeline", "07_model_specific_context_contrasts.R")
+)
+if (status_model_context != 0) stop("Model-specific context contrasts failed.")
+cat("All analyses completed.\n")

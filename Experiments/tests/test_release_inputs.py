@@ -95,7 +95,7 @@ def test_release_dataset_adapters_return_expected_language_counts():
     )
     assert {
         question.source_record["query_family"] for question in english_variants
-    } == {"personality_conditioned", "paraphrase"}
+    } == {"Presentation-profile", "paraphrase"}
 
 
 def test_external_benchmark_inventories_are_complete():

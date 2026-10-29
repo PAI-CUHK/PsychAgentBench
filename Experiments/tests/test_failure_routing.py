@@ -21,7 +21,7 @@ def test_resume_identity_rejects_a_different_language(tmp_path):
             {
                 "experiment": {
                     "model_key": "gpt_5_mini",
-                    "agent_structure": "two",
+                    "agentic_workflow": "two",
                     "url_budget_condition": "with",
                     "language": "zh",
                 }
@@ -34,7 +34,7 @@ def test_resume_identity_rejects_a_different_language(tmp_path):
         validate_output_identity(
             output,
             model_key="gpt_5_mini",
-            agent_structure="two",
+            agentic_workflow="two",
             url_budget_condition="with",
             language="english",
         )

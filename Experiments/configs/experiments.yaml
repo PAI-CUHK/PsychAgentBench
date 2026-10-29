@@ -9,7 +9,7 @@ matrix:
     - gpt_5_1
     - gemini_3_pro_preview
     - qwen3_4b_instruct_2507
-  agent_structures: [single, two, three]
+  agentic_workflows: [single, two, three]
   url_budget_conditions: [with, without]
 
 agent_stage_allocation:

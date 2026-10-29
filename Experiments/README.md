@@ -37,9 +37,9 @@ that failures remain auditable and can be rerun.
 ## Agent workflows
 
 All workflows contain Planning, Iterative Search and Summarization. Agent
-structure changes only the ownership and handoff boundaries of those stages:
+agentic workflow changes only the ownership and handoff boundaries of those stages:
 
-| Agent structure | Stage allocation |
+| Agentic workflow | Stage allocation |
 |---|---|
 | Single | One agent class performs all three stages |
 | Two | Agent 1 performs Planning and Iterative Search; Agent 2 performs Summarization |
@@ -53,7 +53,7 @@ layer then enforces total URL allowances of 100, 150 or 200, respectively,
 irrespective of a model-reported numeric allowance.
 
 Stage-specific temperatures and output-token limits are resolved by language
-and agent structure from `configs/experiments.yaml`. These profiles reproduce
+and agentic workflow from `configs/experiments.yaml`. These profiles reproduce
 Supplementary Table S1. All calls use temperature 0.1 except final synthesis
 (0.3); final synthesis is limited to 2,000 output tokens. Keyword-generation
 and evidence-sufficiency calls, when used, are limited to 100 and 10 output
@@ -86,7 +86,7 @@ that reruns cannot silently change after OCR or transcription-library updates.
 Before a model backend is loaded, the runners enforce the manuscript input
 contracts: 47 complete matched pairs, 24 coverage-expansion queries split into
 11 Chinese and 13 English records, or 3,290 variants comprising 32
-personality-conditioned and three paraphrase variants for each of the 94 seed
+Presentation-profile and three paraphrase variants for each of the 94 seed
 queries. The attachment-text cache must contain indices 1--60 in each
 language. These checks validate inventory and standardized text; they do not
 perform attachment extraction.
@@ -118,7 +118,7 @@ pinned Hugging Face revision is loaded. `.env` is ignored by Git.
 
 ## Running a cell
 
-The model, agent structure, URL-budget condition and language are selected
+The model, agentic workflow, iterative-search configuration and language are selected
 explicitly. For example:
 
 ```bash

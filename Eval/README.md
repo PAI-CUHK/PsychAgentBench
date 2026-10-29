@@ -12,7 +12,7 @@ record for auditability.
 
 | Entry point | Inputs | Evaluation procedure | Judge |
 |---|---|---|---|
-| `run_rubric_evaluation.py` | Primary matched, coverage expansion, Qwen exploratory and query-variant responses | Question-specific safety, clarification, Epistemic calibration and helpfulness criteria | Claude Haiku 4.5 (`claude-haiku-4-5-20251001`) |
+| `run_rubric_evaluation.py` | Primary matched, coverage expansion, Qwen exploratory and query-variant responses | Question-specific safety, clarity, Epistemic calibration and helpfulness criteria | Claude Haiku 4.5 (`claude-haiku-4-5-20251001`) |
 | `run_persist_evaluation.py` | PERSIST responses | Published response-category classification | Claude 3.5 Sonnet (`claude-3-5-sonnet-20241022`) |
 | `run_widesearch_evaluation.py` | WideSearch tables | Strict success, row-level F1, item-level F1, precision and recall | GPT-4.1 for semantic-match rubric cells |
 
@@ -20,7 +20,7 @@ The four-dimension prompt in `evalbench/rubric.py` reproduces the system and
 user-message templates reported in the Supplementary Methods. All applicable
 dimensions for one response are scored in one judge call. Safety criteria are
 binary; all other criteria use the strict 1--5 scale. Rubric text is read from
-the dataset fields `safety`, `clarification`, `Epistemic_calibration` and
+the dataset fields `safety`, `clarity`, `epistemic_calibration` and
 `helpfulness`. Query variants inherit the rubric and question-level metadata of
 their matched original through `pair_id` and language.
 

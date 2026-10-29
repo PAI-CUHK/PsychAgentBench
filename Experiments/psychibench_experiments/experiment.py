@@ -464,7 +464,7 @@ class SingleAgent:
 
 
 class PlanningRetrievalAgent:
-    """Agent A in the two-agent structure."""
+    """Agent A in the two-agent workflow."""
 
     def __init__(self, planner: PlanningStage, retriever: RetrievalStage):
         self._planner = planner
@@ -476,7 +476,7 @@ class PlanningRetrievalAgent:
 
 
 class PlanningAgent:
-    """Agent A in the three-agent structure."""
+    """Agent A in the three-agent workflow."""
 
     def __init__(self, planner: PlanningStage):
         self._planner = planner
@@ -486,7 +486,7 @@ class PlanningAgent:
 
 
 class RetrievalAgent:
-    """Agent B in the three-agent structure."""
+    """Agent B in the three-agent workflow."""
 
     def __init__(self, retriever: RetrievalStage):
         self._retriever = retriever
@@ -496,7 +496,7 @@ class RetrievalAgent:
 
 
 class SynthesisAgent:
-    """Final agent in the two- and three-agent structures."""
+    """Final agent in the two- and three-agent workflows."""
 
     def __init__(self, synthesizer: SummarizationStage):
         self._synthesizer = synthesizer
@@ -511,27 +511,27 @@ class ExperimentRunner:
         *,
         backend: ModelBackend,
         model_key: str,
-        agent_structure: str,
+        agentic_workflow: str,
         url_budget_condition: str,
         experiment_config: Mapping[str, Any],
         tool_executor: ToolExecutor,
         prompt_profile: str = "medical",
         recovery_profile: str | None = None,
     ):
-        if agent_structure not in {"single", "two", "three"}:
-            raise ValueError(f"Unknown agent structure: {agent_structure}")
+        if agentic_workflow not in {"single", "two", "three"}:
+            raise ValueError(f"Unknown agentic workflow: {agentic_workflow}")
         conditions = experiment_config["conditions"]
         if url_budget_condition not in conditions:
             raise ValueError(f"Unknown URL-budget condition: {url_budget_condition}")
 
         self._backend = backend
         self._model_key = model_key
-        self._agent_structure = agent_structure
+        self._agentic_workflow = agentic_workflow
         self._condition = url_budget_condition
         self._experiment_config = experiment_config
         self._tool_executor = tool_executor
         self._condition_config = conditions[url_budget_condition]
-        self._allocation = experiment_config["agent_stage_allocation"][agent_structure]
+        self._allocation = experiment_config["agent_stage_allocation"][agentic_workflow]
         self._prompt_profile = prompt_profile
         self._recovery_profile = recovery_profile
 
@@ -541,7 +541,7 @@ class ExperimentRunner:
         settings = generation_settings(
             self._experiment_config,
             language=question.language,
-            agent_structure=self._agent_structure,
+            agentic_workflow=self._agentic_workflow,
             recovery_profile=self._recovery_profile,
         )
         retry_config = self._experiment_config["application_retry"]
@@ -569,11 +569,11 @@ class ExperimentRunner:
             caller, settings["summarization"], self._prompt_profile
         )
 
-        if self._agent_structure == "single":
+        if self._agentic_workflow == "single":
             plan, retrieval, answer = SingleAgent(
                 planner, retriever, synthesizer
             ).run(question)
-        elif self._agent_structure == "two":
+        elif self._agentic_workflow == "two":
             plan, retrieval = PlanningRetrievalAgent(
                 planner, retriever
             ).run(question)
@@ -591,7 +591,7 @@ class ExperimentRunner:
                     "model_key": self._model_key,
                     "model_id": self._backend.model_id,
                     "language": question.language,
-                    "agent_structure": self._agent_structure,
+                    "agentic_workflow": self._agentic_workflow,
                     "url_budget_condition": self._condition,
                     "agent_stage_allocation": self._allocation,
                     "generation_settings": {

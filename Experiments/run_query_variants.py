@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one personality-conditioned or paraphrase query-variant cell."""
+"""Run one Presentation-profile or paraphrase query-variant cell."""
 
 from experiment_entrypoint import run_preset
 

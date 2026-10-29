@@ -69,7 +69,7 @@ def test_with_condition_adds_auxiliary_calls_and_continuation():
     runner = ExperimentRunner(
         backend=backend,
         model_key="fake",
-        agent_structure="three",
+        agentic_workflow="three",
         url_budget_condition="with",
         experiment_config=_config(),
         tool_executor=tools,
@@ -109,7 +109,7 @@ def test_without_condition_uses_continuation_but_no_auxiliary_calls():
     runner = ExperimentRunner(
         backend=backend,
         model_key="fake",
-        agent_structure="single",
+        agentic_workflow="single",
         url_budget_condition="without",
         experiment_config=_config(),
         tool_executor=FakeTools(),
@@ -140,7 +140,7 @@ def test_model_planned_rounds_are_not_capped_by_an_undisclosed_limit():
     runner = ExperimentRunner(
         backend=backend,
         model_key="fake",
-        agent_structure="single",
+        agentic_workflow="single",
         url_budget_condition="without",
         experiment_config=_config(),
         tool_executor=FakeTools(),
@@ -177,7 +177,7 @@ def test_invalid_continuation_stops_retrieval_but_still_summarizes():
     runner = ExperimentRunner(
         backend=backend,
         model_key="fake",
-        agent_structure="two",
+        agentic_workflow="two",
         url_budget_condition="without",
         experiment_config=config,
         tool_executor=FakeTools(),

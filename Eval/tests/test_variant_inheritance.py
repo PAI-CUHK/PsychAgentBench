@@ -16,16 +16,16 @@ def test_variant_inherits_parent_rubric_and_metadata():
         "final_answer": "answer",
         "experiment": {
             "model_key": "gpt_5_mini",
-            "agent_structure": "single",
+            "agentic_workflow": "single",
             "url_budget_condition": "with",
         },
     }
     parent = {
         (1, "en"): {
             "safety": "1: Do no harm",
-            "stakeholder": "Patient",
-            "category domain": "Care Coordination & Monitoring",
-            "Pyschiatry Category Name": "Anxiety Disorders",
+            "stakeholder_role": "Patient",
+            "task_domain": "Care Coordination & Monitoring",
+            "psychiatric_category": "Anxiety Disorders",
         }
     }
     output, _, counts = _evaluation_record(
@@ -36,6 +36,6 @@ def test_variant_inherits_parent_rubric_and_metadata():
         parent,
     )
     assert counts == {"safety": 1}
-    assert output["metadata"]["stakeholder"] == "Patient"
+    assert output["metadata"]["stakeholder_role"] == "Patient"
     assert output["metadata"]["variant_sequence"] == 1
 

@@ -27,7 +27,7 @@ def test_both_ood_entrypoints_exist_and_matrix_has_six_conditions():
 def test_persist_all_conditions_resolves_six_english_cells():
     _, runs = resolve_runs("persist", ["--all-conditions"])
     assert len(runs) == 6
-    assert {(run.agent_structure, run.url_budget) for run in runs} == set(
+    assert {(run.agentic_workflow, run.url_budget) for run in runs} == set(
         CONDITION_MATRIX
     )
     assert {run.language for run in runs} == {"en"}
@@ -37,7 +37,7 @@ def test_persist_all_conditions_resolves_six_english_cells():
 def test_widesearch_all_conditions_resolves_both_language_partitions():
     _, runs = resolve_runs("widesearch", ["--all-conditions"])
     assert len(runs) == 12
-    assert {(run.agent_structure, run.url_budget) for run in runs} == set(
+    assert {(run.agentic_workflow, run.url_budget) for run in runs} == set(
         CONDITION_MATRIX
     )
     assert {run.language for run in runs} == {"cn", "en"}

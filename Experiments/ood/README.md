@@ -15,10 +15,10 @@ results are not shortened by an undisclosed character-level truncation.
 
 ## Six experimental conditions
 
-Each benchmark crosses all three agent structures with both URL-budget
+Each benchmark crosses all three agentic workflows with both retrieval
 conditions. These are six workflow conditions, not six datasets:
 
-| Agent structure | With URL budget | Without URL budget |
+| Agentic workflow | State-informed retrieval | Baseline retrieval |
 |---|---:|---:|
 | Single agent | yes | yes |
 | Two agents | yes | yes |

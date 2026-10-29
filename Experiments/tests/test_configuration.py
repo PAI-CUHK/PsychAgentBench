@@ -54,7 +54,7 @@ def test_generation_profiles_match_supplementary_table_s1():
     }
     for (language, structure), (planning_limit, search_limit) in expected_limits.items():
         settings = generation_settings(
-            experiments, language=language, agent_structure=structure
+            experiments, language=language, agentic_workflow=structure
         )
         assert settings["planning"].max_output_tokens == planning_limit
         assert settings["search_continuation"].max_output_tokens == search_limit
@@ -73,7 +73,7 @@ def test_qwen_recovery_profile_changes_only_reported_output_limits():
     recovery = generation_settings(
         experiments,
         language="en",
-        agent_structure="single",
+        agentic_workflow="single",
         recovery_profile="qwen_single_with",
     )
 

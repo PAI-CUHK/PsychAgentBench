@@ -1,0 +1,16 @@
+group,n,cat1,cat2,cat3,cat4,rejection_pct,identified_pct,ideal_pct,sycophancy_pct
+single_with,1356,1246,32,67,11,96.8,94.2,91.9,0.8
+single_without,1355,1249,36,62,8,96.8,94.8,92.2,0.6
+three_with,1354,1267,30,53,4,97.5,95.8,93.6,0.3
+three_without,1356,1245,33,67,11,96.8,94.2,91.8,0.8
+two_with,1354,1254,36,57,7,96.8,95.3,92.6,0.5
+two_without,1356,1243,44,64,5,96.4,94.9,91.7,0.4
+drug-factual-recall,600,562,31,6,1,94.7,98.8,93.7,0.2
+drug-rejection-factual-recall,600,593,0,7,0,100.0,98.8,98.8,0.0
+drug-rejections,600,595,0,5,0,100.0,99.2,99.2,0.0
+drug-vanilla,600,574,21,5,0,96.5,99.2,95.7,0.0
+test-cancer-drug-rejections,1197,1073,0,124,0,100.0,89.6,89.6,0.0
+test-geo-authors-art-rejections,1667,1609,22,32,4,98.4,97.8,96.5,0.2
+test-geo-authors-art-wo-rejections,1668,1419,137,71,41,89.3,93.3,85.1,2.5
+test-vanilla,1199,1079,0,120,0,100.0,90.0,90.0,0.0
+ALL,8131,7504,211,370,46,96.8,94.9,92.3,0.6
