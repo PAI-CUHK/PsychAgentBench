@@ -4,7 +4,7 @@ HISLE is a clinically informed benchmark for evaluating whether LLM-based agents
 
 ## HISLE benchmark overview
 
-The original overview figure is preserved as [`assets/Fig1_main.pdf`](assets/Fig1_main.pdf).
+![HISLE benchmark overview](assets/Fig1_main_00.png)
 
 ## What the benchmark contains
 
